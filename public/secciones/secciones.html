@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar - Secciones</title>
+    <link rel="stylesheet" href="../style.css"> 
+    <link rel="icon" type="image/png" href="art-palette.png">
+
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gestión Escolar</h2>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Años Escolares</a></li>
+                    <li><a href="../layout/estructura.html">Tandas</a></li>
+                    <li><a href="materias.html">Materias</a></li>
+                    <li><a href="maestros.html">Maestros</a></li>
+                    <li><a href="secciones.html" class="active">Secciones</a></li>
+                    <li><a href="estudiantes.html">Estudiantes</a></li>
+                    <li><a href="tutores.html">Tutores</a></li>
+                    <li><a href="inscripciones.html">Inscripciones</a></li>
+                    <li><a href="calificaciones.html">Calificaciones</a></li>
+
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Configuración de Secciones</h1>
+            </header>
+
+            <section class="form-card">
+                <h3>Registrar Nueva Sección</h3>
+                <form id="form-seccion">
+                    <div class="form-group">
+                        <label for="nombre_seccion">Nombre de la Sección (Ej. Sección A, Grupo 1)</label>
+                        <input type="text" id="nombre_seccion" placeholder="Escribe el nombre de la sección..." required>
+                    </div>
+
+                    <div class="form-group row">
+                        <div>
+                            <label for="select-grado">Grado al que pertenece</label>
+                            <select id="select-grado" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem;" required>
+                                <option value="">Cargando grados...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="select-maestro">Profesor Encargado (Guía)</label>
+                            <select id="select-maestro" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem;">
+                                <option value="">Selecciona un maestro (Opcional)...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Guardar Sección</button>
+                </form>
+            </section>
+            <section class="table-card">
+                <h3>Secciones Registradas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Sección</th>
+                            <th>Grado</th>
+                            <th>Profesor Encargado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-secciones">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <!-- Modal -->
+    <div id="modal-editar-seccion" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+        <div style="background:white; padding:20px; border-radius:8px; width:400px;">
+            <h3>Editar Sección</h3>
+            <form id="form-editar-seccion" onsubmit="guardarEdicion(event)">
+                <input type="hidden" id="edit-id">
+                <input type="text" id="edit-nombre" placeholder="Nombre" required style="width:100%; margin-bottom:10px;">
+                <select id="edit-select-grado" style="width:100%; margin-bottom:10px;"></select>
+                <select id="edit-select-maestro" style="width:100%; margin-bottom:10px;"></select>
+                <button type="submit" style="background:#20243c; color:white; border:none; padding:10px; width:100%;">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/secciones.js"></script>
+</body>
+</html>

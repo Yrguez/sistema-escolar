@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar - Inscripciones</title>
+    <link rel="stylesheet" href="../style.css"> 
+    <link rel="icon" type="image/png" href="art-palette.png">
+
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gestión Escolar</h2>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Años Escolares</a></li>
+                    <li><a href="../layout/estructura.html">Tandas</a></li>
+                    <li><a href="materias.html">Materias</a></li>
+                    <li><a href="maestros.html">Maestros</a></li>
+                    <li><a href="secciones.html">Secciones</a></li>
+                    <li><a href="estudiantes.html">Estudiantes</a></li>
+                    <li><a href="tutores.html">Tutores</a></li>
+                    <li><a href="inscripciones.html" class="active">Fichas de Inscripciones</a></li>
+                    <li><a href="calificaciones.html">Calificaciones</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Proceso de Inscripción</h1>
+            </header>
+
+            <section class="form-card">
+                <h3>Inscribir Estudiante en Sección</h3>
+                <form id="form-inscripcion">
+                    <div class="form-group">
+                        <label for="select-estudiante">Seleccionar Estudiante</label>
+                        <select id="select-estudiante" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem;" required>
+                            <option value="">Cargando estudiantes...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group row">
+                        <div>
+                            <label for="select-seccion">Sección</label>
+                            <select id="select-seccion" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem;" required>
+                                <option value="">Cargando secciones...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="select-year">Año Escolar</label>
+                            <select id="select-year" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 1rem;" required>
+                                <option value="">Cargando años escolares...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Completar Inscripción</button>
+                </form>
+            </section>
+
+            <section class="table-card">
+                <h3>Estudiantes Inscritos</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Estudiante</th>
+                            <th>Sección</th>
+                            <th>Año Escolar</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-inscripciones">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    
+    <script src="../js/inscripciones.js"></script>
+</body>
+</html>

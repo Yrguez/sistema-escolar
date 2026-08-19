@@ -1,0 +1,56 @@
+1. Panel Principal (Dashboard)
+    Esta es la pantalla de inicio al abrir el sistema. Debe responder a las preguntas diarias del director de un solo vistazo.
+
+    Métricas rápidas: Total de estudiantes activos, cantidad de maestros, año escolar actual.
+
+    Accesos directos: Botones grandes para las acciones más comunes ("Nueva Inscripción", "Ingresar Calificaciones").
+
+2. Configuración Académica (La Base)
+Tablas implicadas: school_year, tandas, niveles, grados, secciones, materias
+Esta sección es donde el director "prepara" la escuela antes de que lleguen los alumnos.
+
+    Funciones:
+
+    Abrir y cerrar años escolares (cambiar el estado a 0 o 1).
+
+    Crear los grados (ej. 1ro, 2do) y secciones (A, B, C).
+
+    Administrar el catálogo de materias.
+
+    Nota de diseño: Esta sección no se usa todos los días, puede ir en un menú de "Ajustes" o "Configuración".
+
+3. Gestión de Personal (Maestros)
+Tablas implicadas: maestros, asignaciones_maestro
+
+    Funciones:
+
+    Directorio de maestros (CRUD: Crear, Leer, Actualizar, Borrar).
+
+    Asignación de Carga Académica: Una pantalla donde el director selecciona a un maestro y le asigna qué materia dará, en qué grado, sección y en qué año escolar.
+
+4. Gestión de Estudiantes y Tutores (El núcleo)
+Tablas implicadas: estudiantes, tutores, estudiante_tutor, inscripciones
+Esta será la sección más usada.
+
+    Funciones:
+
+    Directorio de Estudiantes: Tabla con buscador para encontrar rápidamente a un alumno.
+
+    Expediente del Estudiante: Al hacer clic en un estudiante, se abre una vista completa que muestra: sus datos, quiénes son sus tutores (y sus teléfonos en caso de emergencia), y su historial de inscripciones.
+
+    Asistente de Inscripción: Un formulario de pasos múltiples:
+
+    Registrar al alumno.
+
+    Registrar o seleccionar a su tutor.
+
+    Inscribirlo en el año escolar y sección actual.
+
+5. Calificaciones y Rendimiento
+    Tablas implicadas: calificaciones
+
+    Funciones:
+
+    Captura de Notas por Bloque: Una pantalla donde el director selecciona "Año Escolar", "Sección" y "Materia", y el sistema le muestra una tabla tipo Excel con todos los alumnos inscritos ahí para digitar las notas del periodo rápidamente.
+
+    Impresión de Boletines: Opción para generar el reporte de notas de un estudiante.

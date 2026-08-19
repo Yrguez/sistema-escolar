@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Materias - Sistema Escolar</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/png" href="art-palette.png">
+
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gestión Escolar</h2>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Años Escolares</a></li>
+                    <li><a href="../layout/estructura.html">Estructura Académica</a></li>
+                    <li><a href="materias.html" class="active">Materias</a></li>
+                    <li><a href="maestros.html">Maestros</a></li>
+                    <li><a href="secciones.html">Secciones</a></li>
+                    <li><a href="../secciones/estudiantes.html">Estudiantes</a></li>
+                    <li><a href="tutores.html">Tutores</a></li>
+                    <li><a href="inscripciones.html">Fichas de Inscripciones</a></li>
+                    <li><a href="calificaciones.html">Calificaciones</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>Configuración: Catálogo de Materias</h1>
+            </header>
+
+            <section class="form-card">
+                <h3>Nueva Materia</h3>
+                <form id="form-materia">
+                    <div class="form-group">
+                        <label>Nombre de la Materia (Ej. Matemáticas)</label>
+                        <input type="text" id="nombre_materia" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción / Observaciones</label>
+                        <input type="text" id="desc_materia" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Guardar Materia</button>
+                </form>
+            </section>
+
+            <section class="table-card">
+                <h3>Materias Registradas</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-materias">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal-editar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+        <div style="background:white; padding:20px; border-radius:8px; width:400px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <h3>Editar Materia</h3>
+            <form id="form-editar-materia">
+                <input type="hidden" id="edit-id">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Nombre de la Materia</label>
+                    <input type="text" id="edit-nombre" required style="width:100%; padding:8px; margin-top:5px;">
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Descripción / Observaciones</label>
+                    <input type="text" id="edit-desc" required style="width:100%; padding:8px; margin-top:5px;">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                    <button type="button" onclick="cerrarModalEditar()" style="padding: 8px 12px; background: #6b7280; color: white; border: none; border-radius: 4px; cursor: pointer;">Cancelar</button>
+                    <button type="submit" style="padding: 8px 12px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer;">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="../js/materias.js"></script>
+</body>
+</html>

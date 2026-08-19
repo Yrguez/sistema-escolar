@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Académica - Sistema Escolar</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="icon" type="image/png" href="art-palette.png">
+
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gestión Escolar</h2>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Años Escolares</a></li>
+                    <li><a href="estructura.html" class="active">Estructura Académica</a></li>
+                    <li><a href="../secciones/materias.html">Materias</a></li>
+                    <li><a href="../secciones/maestros.html">Maestros</a></li>
+                    <li><a href="../secciones/secciones.html">Secciones</a></li>
+                    <li><a href="../secciones/estudiantes.html">Estudiantes</a></li>
+                    <li><a href="../secciones/tutores.html">Tutores</a></li>
+                    <li><a href="../secciones/inscripciones.html">Fichas de Inscripciones</a></li>
+                    <li><a href="../secciones/calificaciones.html">Calificaciones</a></li>
+
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>Configuración: Niveles y Grados</h1>
+            </header>
+
+            <div class="form-group row">
+                <!-- Formulario Niveles -->
+                <section class="form-card" style="flex: 1;">
+                    <h3>Nuevo Nivel</h3>
+                    <form id="form-nivel">
+                        <div class="form-group">
+                            <label>Tanda</label>
+                            <select id="select-tanda" style="width:100%; padding:10px; border-radius:5px; border:1px solid #e2e8f0;" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre del Nivel (Ej. Primaria)</label>
+                            <input type="text" id="nombre_nivel" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <input type="text" id="desc_nivel" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Guardar Nivel</button>
+                    </form>
+                </section>
+
+                <section class="form-card" style="flex: 1;">
+                    <h3>Nuevo Grado</h3>
+                    <form id="form-grado">
+                        <div class="form-group">
+                            <label>Nivel al que pertenece</label>
+                            <select id="select-nivel" style="width:100%; padding:10px; border-radius:5px; border:1px solid #e2e8f0;" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre del Grado (Ej. 1er Grado)</label>
+                            <input type="text" id="nombre_grado" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Guardar Grado</button>
+                    </form>
+                </section>
+            </div>
+
+            <div class="form-group row">
+                <section class="table-card" style="flex: 1;">
+                    <h3>Niveles Registrados</h3>
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Nombre</th><th>Tanda</th></tr>
+                        </thead>
+                        <tbody id="tabla-niveles"></tbody>
+                    </table>
+                </section>
+
+                <section class="table-card" style="flex: 1;">
+                    <h3>Grados Registrados</h3>
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Nombre</th><th>Nivel</th></tr>
+                        </thead>
+                        <tbody id="tabla-grados"></tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="../js/estructura.js"></script>
+</body>
+</html>

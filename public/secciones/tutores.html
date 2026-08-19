@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar - Tutores</title>
+    <link rel="stylesheet" href="../style.css"> 
+    <link rel="icon" type="image/png" href="art-palette.png">
+
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Gestión Escolar</h2>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Años Escolares</a></li>
+                    <li><a href="../layout/estructura.html">Tandas</a></li>
+                    <li><a href="materias.html">Materias</a></li>
+                    <li><a href="maestros.html">Maestros</a></li>
+                    <li><a href="secciones.html">Secciones</a></li>
+                    <li><a href="estudiantes.html">Estudiantes</a></li>
+                    <li><a href="tutores.html" class="active">Tutores</a></li>
+                    <li><a href="inscripciones.html">Fichas de Inscripciones</a></li>
+                    <li><a href="calificaciones.html">Calificaciones</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header>
+                <h1>Gestión de Tutores</h1>
+            </header>
+
+            <section class="form-card">
+                <h3>Registrar Nuevo Tutor</h3>
+                <form id="form-tutor">
+                    <div class="form-group row">
+                        <div>
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" placeholder="Nombre del tutor" required>
+                        </div>
+                        <div>
+                            <label for="apellido">Apellido</label>
+                            <input type="text" id="apellido" placeholder="Apellido del tutor" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div>
+                            <label for="parentesco">Parentesco (Ej. Padre, Madre, Tío)</label>
+                            <input type="text" id="parentesco" placeholder="Relación con el alumno" required>
+                        </div>
+                        <div>
+                            <label for="telefono">Teléfono</label>
+                            <input type="text" id="telefono" placeholder="Teléfono de contacto" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <div>
+                            <label for="correo">Correo Electrónico</label>
+                            <input type="email" id="correo" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div>
+                            <label for="direccion">Dirección</label>
+                            <input type="text" id="direccion" placeholder="Dirección residencial" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Guardar Tutor</button>
+                </form>
+            </section>
+
+            <section class="table-card">
+                <h3>Tutores Registrados</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre Completo</th>
+                            <th>Parentesco</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-tutores">
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal  -->
+    <div id="modal-global" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index: 1000;">
+        <div style="background:white; padding:20px; border-radius:8px; width:450px; max-height: 90vh; overflow-y: auto;">
+            <h3 id="modal-titulo" style="margin-top: 0;">Editar</h3>
+            
+            <form id="form-modal-generico">
+                <input type="hidden" id="modal-id">
+                
+                <div id="modal-campos"></div>
+                
+                <div style="margin-top:20px; display: flex; gap: 10px;">
+                    <button type="submit" style="flex: 1; padding: 10px; background-color: #20243c; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; text-align: center;">Guardar Cambios</button>
+                    <button type="button" onclick="cerrarModal()" style="flex: 1; padding: 10px; background-color: #ef4444; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; text-align: center;">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../js/tutores.js"></script>
+</body>
+</html>
